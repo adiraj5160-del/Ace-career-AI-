@@ -1,0 +1,12 @@
+{
+  "name": "AceCareer AI: The Student Resume Powerhouse",
+  "description": "An advanced AI-powered career assistant for final-year students. Optimized for the Indian job market, it provides ATS scoring, resume rewriting, skill gap analysis, and personalized job & company recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API",
+    "ATS Optimization",
+    "Resume Improvement",
+    "Skill Gap Analysis",
+    "Job Role Recommendations"
+  ]
+}

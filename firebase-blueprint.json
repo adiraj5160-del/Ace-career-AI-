@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the authenticated user",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "lastLogin": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "JobDescription": {
+      "title": "Job Description Context",
+      "description": "Detailed text of a job description used for analysis",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "text", "createdAt"]
+    },
+    "ResumeVector": {
+      "title": "Resume Embedding Vector",
+      "description": "768-dimension semantic vector representation of the resume",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jdId": { "type": "string" },
+        "embedding": { "type": "array", "items": { "type": "number" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jdId", "embedding", "createdAt"]
+    },
+    "ResumeAnalysis": {
+      "title": "Resume Analysis Record",
+      "description": "Result of an ATS analysis for a specific resume and role",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "resumeText": { "type": "string" },
+        "jdId": { "type": "string" },
+        "resumeVectorId": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "atsScore": { "type": "number" },
+        "keyIssues": { "type": "array", "items": { "type": "string" } },
+        "improvedResume": { "type": "object" },
+        "skillGaps": { "type": "object" },
+        "recommendedRoles": { "type": "array" },
+        "suggestedCompanies": { "type": "object" },
+        "projectIdeas": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "resumeText", "atsScore", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public and private user profile data"
+    },
+    "/jds/{jdId}": {
+      "schema": "JobDescription",
+      "description": "Saved job description inputs"
+    },
+    "/resumeVectors/{vectorId}": {
+      "schema": "ResumeVector",
+      "description": "Text embedding vectors for resumes"
+    },
+    "/analyses/{analysisId}": {
+      "schema": "ResumeAnalysis",
+      "description": "Stored resume analysis results"
+    }
+  }
+}
